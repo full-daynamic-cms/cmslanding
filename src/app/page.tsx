@@ -1,36 +1,38 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { AuroraBackground } from "@/components/AuroraBackground";
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { Showcase } from "@/components/Showcase";
-import { HomeServices } from "@/components/HomeServices";
-import { Features } from "@/components/Features";
-import { StatsBar } from "@/components/StatsBar";
-import { Testimonials } from "@/components/Testimonials";
-import { CtaSection } from "@/components/CtaSection";
-import { Footer } from "@/components/Footer";
+import { CmsNavbar, CmsFooter } from "@/components/SiteChrome";
+import { CmsRenderer } from "@/components/CmsRenderer";
+import { getPage } from "@/lib/cms";
 
-export default function Home() {
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getPage("home");
+  return {
+    title: page?.seo?.metaTitle || page?.title || "Unni B | Smarter. Faster. Better.",
+    description: page?.seo?.metaDescription || undefined,
+    keywords: page?.seo?.keywords,
+  };
+}
+
+export default async function Home() {
+  const page = await getPage("home");
+  if (!page) notFound();
+
   return (
     <div className="relative min-h-screen flex flex-col overflow-x-hidden">
       {/* Dynamic Luminous Aurora Waves Background */}
       <AuroraBackground />
 
       {/* Navigation */}
-      <Navbar />
+      <CmsNavbar />
 
-      {/* Home Sections: Hero, About, Services, Features, Testimonials, CTA */}
+      {/* CMS-driven sections */}
       <main className="flex-1 mt-5">
-        <Hero />
-        <Showcase />
-        <HomeServices />
-        <Features />
-        <StatsBar />
-        <Testimonials />
-        <CtaSection />
+        <CmsRenderer page={page} />
       </main>
 
       {/* Footer */}
-      <Footer />
+      <CmsFooter />
     </div>
   );
 }

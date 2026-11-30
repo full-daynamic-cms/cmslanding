@@ -1,0 +1,20 @@
+﻿{
+    "type":  "faq",
+    "order":  0,
+    "content":  {
+                    "title":  "",
+                    "subtitle":  "",
+                    "description":  "",
+                    "image":  "",
+                    "button":  {
+                                   "text":  "",
+                                   "link":  ""
+                               },
+                    "items":  [
+                                  {
+                                      "question":  "Why ",
+                                      "answer":  "next"
+                                  }
+                              ]
+                }
+}

@@ -36,14 +36,15 @@ function YoutubeIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-export function Footer() {
-  const links = [
-    { name: "Home", href: "/" },
-    { name: "About Us", href: "/about" },
-    { name: "Services", href: "/services" },
-    { name: "Blogs", href: "/blogs" },
-    { name: "Contact Us", href: "/contact" },
-  ];
+const defaultLinks = [
+  { name: "Home", href: "/" },
+  { name: "About Us", href: "/about" },
+  { name: "Services", href: "/services" },
+  { name: "Blogs", href: "/blogs" },
+  { name: "Contact Us", href: "/contact" },
+];
+
+export function Footer({ links = defaultLinks }: { links?: { name: string; href: string }[] }) {
 
   return (
     <footer className="relative border-t border-slate-200 dark:border-white/[0.08] bg-white/70 dark:bg-[#020514]/90 backdrop-blur-xl py-12 transition-colors duration-300">

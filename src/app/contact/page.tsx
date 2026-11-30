@@ -1,108 +1,47 @@
-"use client";
-
-import { useState } from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { AuroraBackground } from "@/components/AuroraBackground";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Clock,
-  Send,
-  CheckCircle2,
-  Sparkles,
-  Globe2,
-} from "lucide-react";
+import { CmsNavbar, CmsFooter } from "@/components/SiteChrome";
+import { ContactForm } from "@/components/ContactForm";
+import { CmsHero } from "@/components/cms/CmsHero";
+import { CmsContactInfo } from "@/components/cms/CmsContact";
+import { Globe2 } from "lucide-react";
+import { getPage } from "@/lib/cms";
 
-export default function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    company: "",
-    subject: "General Inquiry",
-    message: "",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({
-        firstName: "",
-        lastName: "",
-        email: "",
-        company: "",
-        subject: "General Inquiry",
-        message: "",
-      });
-    }, 4000);
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getPage("contact");
+  return {
+    title: page?.seo?.metaTitle || `${page?.title || "Contact"} | Unni B`,
+    description: page?.seo?.metaDescription || undefined,
+    keywords: page?.seo?.keywords,
   };
+}
 
-  const contactInfo = [
-    {
-      title: "Email Us",
-      value: "hello@unnib.com",
-      subtext: "Expect a response within 2 hours",
-      icon: Mail,
-      color: "text-purple-500 dark:text-purple-400",
-    },
-    {
-      title: "Call Our Team",
-      value: "+1 (800) 555-8664",
-      subtext: "Monday to Friday, 9am - 6pm PST",
-      icon: Phone,
-      color: "text-blue-500 dark:text-blue-400",
-    },
-    {
-      title: "Global Headquarters",
-      value: "500 Howard St, Suite 400",
-      subtext: "San Francisco, CA 94105",
-      icon: MapPin,
-      color: "text-pink-500 dark:text-pink-400",
-    },
-    {
-      title: "Hours of Operation",
-      value: "24/7 Support Available",
-      subtext: "Round-the-clock for Pro & Enterprise",
-      icon: Clock,
-      color: "text-emerald-500 dark:text-emerald-400",
-    },
-  ];
+export default async function ContactPage() {
+  const page = await getPage("contact");
+  if (!page) notFound();
+
+  const contactSection = page.sections
+    ?.slice()
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    .find((s) => s.type === "contact");
+
+  const heroContent = contactSection?.content ?? {};
 
   return (
     <div className="relative min-h-screen flex flex-col overflow-x-hidden">
       <AuroraBackground />
-      <Navbar />
+      <CmsNavbar />
 
       <main className="flex-1 mt-5">
-        {/* 1. Hero Section */}
-        <section className="relative pt-16 pb-16 sm:pt-24 sm:pb-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-purple-400/40 bg-purple-500/10 dark:bg-purple-500/15 px-4 py-1.5 text-xs font-semibold text-purple-700 dark:text-purple-200 shadow-[0_0_15px_rgba(168,85,247,0.2)] backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-purple-500 dark:text-purple-300" />
-              <span>Let&apos;s Connect</span>
-            </div>
-
-            <h1 className="mt-6 text-4xl font-black tracking-tight text-slate-900 dark:text-white sm:text-6xl sm:leading-[1.12]">
-              Get in Touch with <br />
-              <span className="text-purple-glow">Our Team</span>
-            </h1>
-
-            <p className="mt-5 mx-auto max-w-2xl text-base text-slate-600 dark:text-slate-300 sm:text-lg">
-              Have questions about Unni B, want a customized enterprise demo, or need support? We&apos;d love to hear from you.
-            </p>
-          </div>
-        </section>
+        {/* 1. Hero Section (CMS) */}
+        <CmsHero content={heroContent} />
 
         {/* 2 & 3. Contact Information + Contact Form */}
         <section className="relative py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-              {/* Left Column: 2. Contact Information Cards */}
+              {/* Left Column: Contact Information Cards (CMS) */}
               <div className="lg:col-span-5 space-y-6">
                 <div>
                   <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
@@ -113,151 +52,12 @@ export default function ContactPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 pt-2">
-                  {contactInfo.map((info) => {
-                    const Icon = info.icon;
-                    return (
-                      <div
-                        key={info.title}
-                        className="glass-card-interactive flex items-start gap-4 rounded-2xl p-5 text-left"
-                      >
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-purple-500/10 border border-purple-400/30">
-                          <Icon className={`h-6 w-6 ${info.color}`} />
-                        </div>
-                        <div>
-                          <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                            {info.title}
-                          </h4>
-                          <p className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">
-                            {info.value}
-                          </p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                            {info.subtext}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
+                {contactSection && <CmsContactInfo content={contactSection.content} />}
               </div>
 
-              {/* Right Column: 3. Interactive Contact Form */}
+              {/* Right Column: Interactive Contact Form */}
               <div className="lg:col-span-7">
-                <div className="glass-panel relative rounded-3xl p-8 sm:p-10 shadow-2xl">
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
-                    Send Us a Message
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-6">
-                    Fill in your details below and our product specialists will reply within hours.
-                  </p>
-
-                  {submitted ? (
-                    <div className="flex flex-col items-center justify-center rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-8 text-center text-emerald-400">
-                      <CheckCircle2 className="h-12 w-12 mb-3 text-emerald-500 animate-bounce" />
-                      <h4 className="text-lg font-bold text-slate-900 dark:text-white">Message Delivered!</h4>
-                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 max-w-sm">
-                        Thank you for reaching out. One of our specialists will be in contact with you shortly.
-                      </p>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleSubmit} className="space-y-4 text-left">
-                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <div>
-                          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                            First Name *
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            value={formData.firstName}
-                            onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                            placeholder="Alex"
-                            className="w-full rounded-xl border border-slate-300 dark:border-white/10 bg-white/70 dark:bg-black/30 px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-purple-500 focus:outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                            Last Name *
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            value={formData.lastName}
-                            onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                            placeholder="Rivera"
-                            className="w-full rounded-xl border border-slate-300 dark:border-white/10 bg-white/70 dark:bg-black/30 px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-purple-500 focus:outline-none"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <div>
-                          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                            Work Email *
-                          </label>
-                          <input
-                            type="email"
-                            required
-                            value={formData.email}
-                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                            placeholder="alex@company.com"
-                            className="w-full rounded-xl border border-slate-300 dark:border-white/10 bg-white/70 dark:bg-black/30 px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-purple-500 focus:outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                            Company Name
-                          </label>
-                          <input
-                            type="text"
-                            value={formData.company}
-                            onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                            placeholder="Acme Inc."
-                            className="w-full rounded-xl border border-slate-300 dark:border-white/10 bg-white/70 dark:bg-black/30 px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-purple-500 focus:outline-none"
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                          Inquiry Subject
-                        </label>
-                        <select
-                          value={formData.subject}
-                          onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                          className="w-full rounded-xl border border-slate-300 dark:border-white/10 bg-white/70 dark:bg-[#070a1e] px-4 py-2.5 text-xs text-slate-900 dark:text-white focus:border-purple-500 focus:outline-none"
-                        >
-                          <option value="General Inquiry">General Inquiry</option>
-                          <option value="Sales / Enterprise Demo">Sales / Enterprise Demo</option>
-                          <option value="Technical Support">Technical Support</option>
-                          <option value="Partnership Proposal">Partnership Proposal</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                          Your Message *
-                        </label>
-                        <textarea
-                          rows={4}
-                          required
-                          value={formData.message}
-                          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                          placeholder="Tell us about your team, your goals, or what you'd like to achieve..."
-                          className="w-full rounded-xl border border-slate-300 dark:border-white/10 bg-white/70 dark:bg-black/30 px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-purple-500 focus:outline-none resize-none"
-                        />
-                      </div>
-
-                      <button
-                        type="submit"
-                        className="btn-glow-primary flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-xs font-bold text-white tracking-wide shadow-lg"
-                      >
-                        <span>Send Message</span>
-                        <Send className="h-3.5 w-3.5" />
-                      </button>
-                    </form>
-                  )}
-                </div>
+                <ContactForm />
               </div>
             </div>
           </div>
@@ -339,7 +139,7 @@ export default function ContactPage() {
         </section>
       </main>
 
-      <Footer />
+      <CmsFooter />
     </div>
   );
 }
