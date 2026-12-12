@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { AuroraBackground } from "@/components/AuroraBackground";
-import { CmsNavbar, CmsFooter } from "@/components/SiteChrome";
-import { CmsRenderer } from "@/components/CmsRenderer";
+import { CmsNavbar, CmsFooter } from "@/components/SiteChromeClient";
+import { CmsPageClient } from "@/components/CmsPageClient";
 import { getPage } from "@/lib/cms";
 
 export const instant = false;
@@ -16,10 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function Home() {
-  const page = await getPage("home");
-  if (!page) notFound();
-
+export default function Home() {
   return (
     <div className="relative min-h-screen flex flex-col overflow-x-hidden">
       {/* Dynamic Luminous Aurora Waves Background */}
@@ -28,9 +24,9 @@ export default async function Home() {
       {/* Navigation */}
       <CmsNavbar />
 
-      {/* CMS-driven sections */}
+      {/* CMS-driven sections (React Query) */}
       <main className="flex-1 mt-5">
-        <CmsRenderer page={page} />
+        <CmsPageClient slug="home" />
       </main>
 
       {/* Footer */}

@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { AuroraBackground } from "@/components/AuroraBackground";
-import { CmsNavbar, CmsFooter } from "@/components/SiteChrome";
-import { BlogExplorer } from "@/components/BlogExplorer";
-import { CmsBlogHeader, toBlogItems } from "@/components/cms/CmsBlog";
+import { CmsNavbar, CmsFooter } from "@/components/SiteChromeClient";
+import { BlogsPageClient } from "@/components/BlogsPageClient";
 import { getPage } from "@/lib/cms";
 
 export const instant = false;
@@ -17,25 +15,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function BlogsPage() {
-  const page = await getPage("blogs");
-  if (!page) notFound();
-
-  const blogSection = page.sections
-    ?.slice()
-    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-    .find((s) => s.type === "blog");
-
-  const posts = toBlogItems(blogSection?.content.items);
-
+export default function BlogsPage() {
   return (
     <div className="relative min-h-screen flex flex-col overflow-x-hidden">
       <AuroraBackground />
       <CmsNavbar />
 
       <main className="flex-1 mt-5">
-        {blogSection && <CmsBlogHeader content={blogSection.content} />}
-        <BlogExplorer posts={posts} />
+        <BlogsPageClient />
       </main>
 
       <CmsFooter />
