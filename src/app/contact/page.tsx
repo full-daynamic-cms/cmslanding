@@ -8,6 +8,8 @@ import { CmsContactInfo } from "@/components/cms/CmsContact";
 import { Globe2 } from "lucide-react";
 import { getPage } from "@/lib/cms";
 
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("contact");
   return {
@@ -86,7 +88,7 @@ export default async function ContactPage() {
               </div>
 
               {/* Styled Interactive / Stylized Map Visualization */}
-              <div className="relative h-64 sm:h-80 w-full overflow-hidden rounded-2xl bg-slate-950/[0.04] dark:bg-[#070b1e] border border-slate-200 dark:border-white/10 p-4 flex items-center justify-center">
+              <div className="relative h-64 sm:h-80 w-full overflow-hidden rounded-2xl bg-slate-950/4 dark:bg-[#070b1e] border border-slate-200 dark:border-white/10 p-4 flex items-center justify-center">
                 {/* Grid Overlay */}
                 <div className="absolute inset-0 bg-grid-white opacity-20" />
 

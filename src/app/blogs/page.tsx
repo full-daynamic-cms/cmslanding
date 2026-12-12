@@ -6,6 +6,8 @@ import { BlogExplorer } from "@/components/BlogExplorer";
 import { CmsBlogHeader, toBlogItems } from "@/components/cms/CmsBlog";
 import { getPage } from "@/lib/cms";
 
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("blogs");
   return {

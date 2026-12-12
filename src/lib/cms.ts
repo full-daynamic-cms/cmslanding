@@ -56,9 +56,7 @@ interface ApiResponse<T> {
 
 export async function getPage(slug: string): Promise<CmsPage | null> {
   try {
-    const res = await fetch(`${API_BASE}/page?slug=${encodeURIComponent(slug)}`, {
-      next: { revalidate: 300 },
-    });
+    const res = await fetch(`${API_BASE}/page?slug=${encodeURIComponent(slug)}`);
     if (!res.ok) return null;
     const json = (await res.json()) as ApiResponse<CmsPage>;
     if (!json.status || !json.data) return null;
@@ -75,7 +73,7 @@ export interface CmsPageLink {
 
 export async function getPages(): Promise<CmsPageLink[]> {
   try {
-    const res = await fetch(`${API_BASE}/page`, { next: { revalidate: 300 } });
+    const res = await fetch(`${API_BASE}/page`);
     if (!res.ok) return [];
     const json = (await res.json()) as ApiResponse<{
       items: { slug: string; title?: string; publishedAt?: string }[];

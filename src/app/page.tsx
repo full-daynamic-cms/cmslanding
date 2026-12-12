@@ -5,6 +5,8 @@ import { CmsNavbar, CmsFooter } from "@/components/SiteChrome";
 import { CmsRenderer } from "@/components/CmsRenderer";
 import { getPage } from "@/lib/cms";
 
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("home");
   return {
