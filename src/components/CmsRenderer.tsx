@@ -8,7 +8,7 @@ import { CmsProcess } from "./cms/CmsProcess";
 import { CmsFaq } from "./cms/CmsFaq";
 import { CmsGeneric } from "./cms/CmsGeneric";
 
-function renderSection(section: CmsSection, index: number) {
+export function renderSection(section: CmsSection, index: number) {
   const key = `${section.type}-${section.order ?? index}`;
   switch (section.type) {
     case "hero":

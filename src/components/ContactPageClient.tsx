@@ -5,6 +5,7 @@ import { useCmsPage } from "@/hooks/useCms";
 import { ContactForm } from "@/components/ContactForm";
 import { CmsHero } from "@/components/cms/CmsHero";
 import { CmsContactInfo } from "@/components/cms/CmsContact";
+import { renderSection } from "@/components/CmsRenderer";
 
 function ContactSkeleton() {
   return (
@@ -23,12 +24,15 @@ export function ContactPageClient() {
 
   if (isLoading || !page) return <ContactSkeleton />;
 
-  const contactSection = page.sections
-    ?.slice()
-    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-    .find((s) => s.type === "contact");
+  const sections = [...(page.sections ?? [])].sort(
+    (a, b) => (a.order ?? 0) - (b.order ?? 0)
+  );
 
+  const contactSection = sections.find((s) => s.type === "contact");
   const heroContent = contactSection?.content ?? {};
+
+  // Non-contact sections render in order via the standard section renderers.
+  const otherSections = sections.filter((s) => s.type !== "contact");
 
   return (
     <>
@@ -60,6 +64,9 @@ export function ContactPageClient() {
           </div>
         </div>
       </section>
+
+      {/* 3b. Additional CMS sections (process, faq, etc.) in order */}
+      {otherSections.map((section, index) => renderSection(section, index))}
 
       {/* 4. Map Section */}
       <section className="relative py-20 sm:py-28">

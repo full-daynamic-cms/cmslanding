@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCmsPage } from "@/hooks/useCms";
 import { toBlogItems } from "@/components/cms/CmsBlog";
+import { renderSection } from "@/components/CmsRenderer";
 
 function BlogPostSkeleton() {
   return (
@@ -21,13 +22,17 @@ export function BlogPostClient({ slug }: { slug: string }) {
 
   if (isLoading) return <BlogPostSkeleton />;
 
-  const blogSection = page?.sections
-    ?.slice()
-    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-    .find((s) => s.type === "blog");
+  const sections = [...(page?.sections ?? [])].sort(
+    (a, b) => (a.order ?? 0) - (b.order ?? 0)
+  );
+
+  const blogSection = sections.find((s) => s.type === "blog");
 
   const posts = toBlogItems(blogSection?.content.items);
   const post = posts.find((p) => p.buttonLink.endsWith(`/${slug}`));
+
+  // Non-blog sections (e.g. process CTA) render after the article in order.
+  const otherSections = sections.filter((s) => s.type !== "blog");
 
   if (!post) {
     return (
@@ -164,6 +169,9 @@ export function BlogPostClient({ slug }: { slug: string }) {
           </div>
         </section>
       )}
+
+      {/* Additional CMS sections (process, faq, etc.) in order */}
+      {otherSections.map((section, index) => renderSection(section, index))}
     </article>
   );
 }

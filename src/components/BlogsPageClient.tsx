@@ -3,6 +3,7 @@
 import { useCmsPage } from "@/hooks/useCms";
 import { BlogExplorer } from "@/components/BlogExplorer";
 import { CmsBlogHeader, toBlogItems } from "@/components/cms/CmsBlog";
+import { renderSection } from "@/components/CmsRenderer";
 
 function BlogsSkeleton() {
   return (
@@ -22,17 +23,23 @@ export function BlogsPageClient() {
 
   if (isLoading || !page) return <BlogsSkeleton />;
 
-  const blogSection = page.sections
-    ?.slice()
-    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-    .find((s) => s.type === "blog");
-
-  const posts = toBlogItems(blogSection?.content.items);
+  const sections = [...(page.sections ?? [])].sort(
+    (a, b) => (a.order ?? 0) - (b.order ?? 0)
+  );
 
   return (
     <>
-      {blogSection && <CmsBlogHeader content={blogSection.content} />}
-      <BlogExplorer posts={posts} />
+      {sections.map((section, index) => {
+        if (section.type === "blog") {
+          return (
+            <div key={`blog-${section.order ?? index}`}>
+              <CmsBlogHeader content={section.content} />
+              <BlogExplorer posts={toBlogItems(section.content.items)} />
+            </div>
+          );
+        }
+        return renderSection(section, index);
+      })}
     </>
   );
 }
