@@ -12,6 +12,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  "use cache";
   const { slug } = await params;
   const page = await getPage("blogs");
   const blogSection = page?.sections

@@ -7,6 +7,7 @@ import { getPage } from "@/lib/cms";
 export const instant = false;
 
 export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
   const page = await getPage("blogs");
   return {
     title: page?.seo?.metaTitle || `${page?.title || "Blogs"} | Unni B`,
