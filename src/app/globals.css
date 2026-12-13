@@ -8,6 +8,16 @@
   --animate-pulse-glow: pulseGlow 2.5s ease-in-out infinite;
   --animate-aurora-1: auroraShift 12s ease-in-out infinite;
   --animate-aurora-2: auroraShift 16s ease-in-out infinite reverse;
+  --animate-loading-bar: loadingBar 1.2s ease-in-out infinite;
+
+  @keyframes loadingBar {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(300%);
+    }
+  }
 
   @keyframes floatSmooth {
     0%, 100% {

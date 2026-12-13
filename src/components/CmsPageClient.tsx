@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCmsPage } from "@/hooks/useCms";
 import { CmsRenderer } from "./CmsRenderer";
+import { PageLoader } from "./PageLoader";
 import { CmsGeneric } from "./cms/CmsGeneric";
 import { ScrollReveal } from "./ScrollReveal";
 import { stripHtml, type CmsPage } from "@/lib/cms";
@@ -100,7 +101,9 @@ export function CmsPageClient({
 }) {
   const { data: page, isLoading, isError } = useCmsPage(slug);
 
-  if (isLoading) return <PageSkeleton />;
+  if (isLoading) {
+    return variant === "default" ? <PageLoader /> : <PageSkeleton />;
+  }
   if (isError || !page) return <PageNotFound />;
 
   if (variant === "generic") {

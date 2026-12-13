@@ -37,3 +37,24 @@ export async function fetchPages(): Promise<CmsPageLink[]> {
       title: item.title || item.slug,
     }));
 }
+
+export interface ContactPayload {
+  name: string;
+  email: string;
+  message: string;
+  phone?: string;
+  subject?: string;
+}
+
+/** Submit the contact form to the CMS API. */
+export async function submitContact(payload: ContactPayload): Promise<void> {
+  const res = await fetch(`${API_BASE}/contact`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const json = (await res.json()) as ApiResponse<unknown>;
+  if (!res.ok || !json.status) {
+    throw new Error(json.message || "Failed to send message");
+  }
+}

@@ -1,33 +1,45 @@
 "use client";
 
 import { useState } from "react";
-import { Send, CheckCircle2 } from "lucide-react";
+import { Send, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+import { submitContact } from "@/lib/cms-client";
+
+const initialForm = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  phone: "",
+  subject: "General Inquiry",
+  message: "",
+};
 
 export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    company: "",
-    subject: "General Inquiry",
-    message: "",
-  });
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [formData, setFormData] = useState(initialForm);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({
-        firstName: "",
-        lastName: "",
-        email: "",
-        company: "",
-        subject: "General Inquiry",
-        message: "",
+    setSending(true);
+    setError(null);
+    try {
+      const name = `${formData.firstName} ${formData.lastName}`.trim();
+      await submitContact({
+        name,
+        email: formData.email,
+        phone: formData.phone || undefined,
+        subject: formData.subject,
+        message: formData.message,
       });
-    }, 4000);
+      setSubmitted(true);
+      setFormData(initialForm);
+      setTimeout(() => setSubmitted(false), 4000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to send message");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -94,13 +106,13 @@ export function ContactForm() {
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                Company Name
+                Phone Number
               </label>
               <input
-                type="text"
-                value={formData.company}
-                onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                placeholder="Acme Inc."
+                type="tel"
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                placeholder="0500000000"
                 className="w-full rounded-xl border border-slate-300 dark:border-white/10 bg-white/70 dark:bg-black/30 px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-purple-500 focus:outline-none"
               />
             </div>
@@ -136,12 +148,29 @@ export function ContactForm() {
             />
           </div>
 
+          {error && (
+            <div className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-xs text-red-500">
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              {error}
+            </div>
+          )}
+
           <button
             type="submit"
-            className="btn-glow-primary flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-xs font-bold text-white tracking-wide shadow-lg"
+            disabled={sending}
+            className="btn-glow-primary flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-xs font-bold text-white tracking-wide shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            <span>Send Message</span>
-            <Send className="h-3.5 w-3.5" />
+            {sending ? (
+              <>
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <span>Sending...</span>
+              </>
+            ) : (
+              <>
+                <span>Send Message</span>
+                <Send className="h-3.5 w-3.5" />
+              </>
+            )}
           </button>
         </form>
       )}
