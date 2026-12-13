@@ -2,20 +2,9 @@ import type { Metadata } from "next";
 import { AuroraBackground } from "@/components/AuroraBackground";
 import { CmsNavbar, CmsFooter } from "@/components/SiteChromeClient";
 import { CmsPageClient } from "@/components/CmsPageClient";
-import { getPage, getPages } from "@/lib/cms";
+import { getPage } from "@/lib/cms";
 
 export const instant = false;
-
-// Pages that already have dedicated routes/designs.
-const DEDICATED_SLUGS = ["home", "about", "services", "blogs", "contact"];
-
-export async function generateStaticParams() {
-  const pages = await getPages();
-  return pages
-    .map((p) => p.slug)
-    .filter((slug) => !DEDICATED_SLUGS.includes(slug))
-    .map((slug) => ({ slug }));
-}
 
 export async function generateMetadata({
   params,
