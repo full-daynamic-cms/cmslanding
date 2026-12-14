@@ -8,7 +8,7 @@ export function Hero() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Left Column: Headline and CTAs with entrance animations */}
-          <div className="text-left lg:col-span-6 space-y-6">
+          <div className="text-start lg:col-span-6 space-y-6">
             <ScrollReveal direction="up" delay={50}>
               <div className="animate-shimmer animate-pulse-glow inline-flex items-center gap-2 rounded-full border border-purple-400/40 bg-purple-500/10 dark:bg-purple-500/15 px-4 py-1.5 text-xs font-semibold text-purple-700 dark:text-purple-200 shadow-[0_0_20px_rgba(168,85,247,0.25)] backdrop-blur-md">
                 <span className="text-purple-500 dark:text-purple-300">✦</span>

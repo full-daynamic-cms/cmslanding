@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Send, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
 import { submitContact } from "@/lib/cms-client";
+import { useLanguage } from "@/context/LanguageContext";
 
 const initialForm = {
   firstName: "",
@@ -14,6 +15,7 @@ const initialForm = {
 };
 
 export function ContactForm() {
+  const { t } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +47,7 @@ export function ContactForm() {
   return (
     <div className="glass-panel relative rounded-3xl p-8 sm:p-10 shadow-2xl">
       <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
-        Send Us a Message
+        {t("common.send-message", "Send Us a Message")}
       </h3>
       <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-6">
         Fill in your details below and our product specialists will reply within hours.
@@ -54,13 +56,15 @@ export function ContactForm() {
       {submitted ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-8 text-center text-emerald-400">
           <CheckCircle2 className="h-12 w-12 mb-3 text-emerald-500 animate-bounce" />
-          <h4 className="text-lg font-bold text-slate-900 dark:text-white">Message Delivered!</h4>
+          <h4 className="text-lg font-bold text-slate-900 dark:text-white">
+            {t("form.success", "Message Delivered!")}
+          </h4>
           <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 max-w-sm">
             Thank you for reaching out. One of our specialists will be in contact with you shortly.
           </p>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4 text-left">
+        <form onSubmit={handleSubmit} className="space-y-4 text-start">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
@@ -93,7 +97,7 @@ export function ContactForm() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                Work Email *
+                {t("form.email", "Work Email")} *
               </label>
               <input
                 type="email"
@@ -106,7 +110,7 @@ export function ContactForm() {
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                Phone Number
+                {t("form.phone", "Phone Number")}
               </label>
               <input
                 type="tel"
@@ -120,7 +124,7 @@ export function ContactForm() {
 
           <div>
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-              Inquiry Subject
+              {t("form.subject", "Inquiry Subject")}
             </label>
             <select
               value={formData.subject}
@@ -136,7 +140,7 @@ export function ContactForm() {
 
           <div>
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-              Your Message *
+              {t("form.message", "Your Message")} *
             </label>
             <textarea
               rows={4}
@@ -163,11 +167,11 @@ export function ContactForm() {
             {sending ? (
               <>
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                <span>Sending...</span>
+                <span>{t("common.loading", "Sending...")}</span>
               </>
             ) : (
               <>
-                <span>Send Message</span>
+                <span>{t("common.send-message", "Send Message")}</span>
                 <Send className="h-3.5 w-3.5" />
               </>
             )}

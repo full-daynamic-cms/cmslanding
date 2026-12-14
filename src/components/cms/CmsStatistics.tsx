@@ -46,7 +46,7 @@ export function CmsStatistics({ content }: { content: CmsSectionContent }) {
               const Icon = iconMap[iconKey] ?? Sparkles;
               return (
                 <ScrollReveal key={asString(item.title) + idx} direction="up" delay={idx * 120}>
-                  <div className="rounded-2xl border border-black/[0.06] dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] p-6 text-left h-full">
+                  <div className="rounded-2xl border border-black/[0.06] dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] p-6 text-start h-full">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-400/20 mb-4 text-lg">
                       {iconMap[iconKey] ? <Icon className="h-5 w-5" /> : iconKey || <Icon className="h-5 w-5" />}
                     </div>

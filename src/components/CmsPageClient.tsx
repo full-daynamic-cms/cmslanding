@@ -7,6 +7,7 @@ import { PageLoader } from "./PageLoader";
 import { CmsGeneric } from "./cms/CmsGeneric";
 import { ScrollReveal } from "./ScrollReveal";
 import { stripHtml, type CmsPage } from "@/lib/cms";
+import { useLanguage } from "@/context/LanguageContext";
 
 function PageSkeleton() {
   return (
@@ -26,6 +27,7 @@ function PageSkeleton() {
 }
 
 function PageNotFound() {
+  const { t } = useLanguage();
   return (
     <div className="flex flex-col items-center justify-center py-32 text-center">
       <h1 className="text-4xl font-bold text-slate-900 dark:text-white">404</h1>
@@ -36,7 +38,7 @@ function PageNotFound() {
         href="/"
         className="mt-6 inline-flex items-center rounded-xl bg-linear-to-r from-purple-600 to-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
       >
-        Back to Home
+        {t("common.home", "Back to Home")}
       </Link>
     </div>
   );
@@ -99,9 +101,9 @@ export function CmsPageClient({
   slug: string;
   variant?: "default" | "generic";
 }) {
-  const { data: page, isLoading, isError } = useCmsPage(slug);
+  const { data: page, isPending, isError } = useCmsPage(slug);
 
-  if (isLoading) {
+  if (isPending) {
     return variant === "default" ? <PageLoader /> : <PageSkeleton />;
   }
   if (isError || !page) return <PageNotFound />;

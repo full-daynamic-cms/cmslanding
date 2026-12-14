@@ -82,7 +82,7 @@ export function BlogExplorer({ posts }: { posts: CmsBlogItem[] }) {
                     )}
                   </div>
 
-                  <div className="p-6 text-left">
+                  <div className="p-6 text-start">
                     <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-2.5">
                       <span className="flex items-center gap-1">
                         <Clock className="h-3 w-3" />

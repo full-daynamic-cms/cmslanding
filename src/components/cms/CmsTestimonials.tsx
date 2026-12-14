@@ -30,7 +30,7 @@ export function CmsTestimonials({ content }: { content: CmsSectionContent }) {
             const quote = stripHtml(asString(review.description));
             return (
               <ScrollReveal key={asString(review.name) + index} direction="up" delay={index * 140}>
-                <div className="glass-card-interactive flex flex-col justify-between rounded-2xl p-7 text-left h-full">
+                <div className="glass-card-interactive flex flex-col justify-between rounded-2xl p-7 text-start h-full">
                   <div className="space-y-4">
                     <div className="flex items-center gap-3.5">
                       {avatar ? (

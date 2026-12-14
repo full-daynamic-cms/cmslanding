@@ -57,7 +57,7 @@ export function CmsBlog({ content }: { content: CmsSectionContent }) {
                       </span>
                     )}
                   </div>
-                  <div className="p-6 text-left">
+                  <div className="p-6 text-start">
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors line-clamp-2">
                       <Link href={resolveLink(post.buttonLink)}>{post.title}</Link>
                     </h3>

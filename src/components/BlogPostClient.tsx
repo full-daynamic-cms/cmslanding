@@ -68,7 +68,7 @@ export function BlogPostClient({ slug }: { slug: string }) {
       </div>
 
       {/* Title & Metadata Header */}
-      <div className="space-y-4 text-left">
+      <div className="space-y-4 text-start">
         <div className="flex items-center gap-3">
           {post.category && (
             <span className="rounded-full bg-purple-500/10 dark:bg-purple-500/20 px-3.5 py-1 text-xs font-semibold text-purple-600 dark:text-purple-300 border border-purple-400/30">
@@ -100,7 +100,7 @@ export function BlogPostClient({ slug }: { slug: string }) {
       )}
 
       {/* Content Section */}
-      <div className="glass-panel mt-10 rounded-3xl p-8 sm:p-12 text-left shadow-xl space-y-6">
+      <div className="glass-panel mt-10 rounded-3xl p-8 sm:p-12 text-start shadow-xl space-y-6">
         {post.description && (
           <div
             className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 break-words [&_p]:mb-4 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_a]:break-all [&_blockquote]:border-l-4 [&_blockquote]:border-purple-500 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 dark:[&_blockquote]:text-slate-300"
@@ -111,7 +111,7 @@ export function BlogPostClient({ slug }: { slug: string }) {
 
       {/* Related Blogs Section */}
       {relatedPosts.length > 0 && (
-        <section className="mt-20 pt-12 border-t border-black/[0.08] dark:border-white/[0.08] text-left">
+        <section className="mt-20 pt-12 border-t border-black/[0.08] dark:border-white/[0.08] text-start">
           <div className="flex items-center justify-between mb-8">
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-purple-600 dark:text-purple-400">

@@ -45,7 +45,7 @@ export function CtaSection({
                   className="btn-glow-primary group inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-xs font-bold text-white tracking-wide shadow-lg w-full sm:w-auto"
                 >
                   <span>{primaryCta}</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
                 </Link>
 
                 <Link

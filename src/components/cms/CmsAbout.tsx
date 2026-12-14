@@ -160,7 +160,7 @@ function AboutIconGrid({ content }: { content: CmsSectionContent }) {
             const label = asString(item.label);
             return (
               <ScrollReveal key={asString(item.title) + idx} direction="up" delay={idx * 120}>
-                <div className="glass-card-interactive group flex flex-col justify-between rounded-2xl p-7 text-left h-full">
+                <div className="glass-card-interactive group flex flex-col justify-between rounded-2xl p-7 text-start h-full">
                   <div>
                     <div className="flex items-center justify-between">
                       <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-500/10 border border-purple-400/30 transition-transform group-hover:scale-110 duration-300 text-2xl">

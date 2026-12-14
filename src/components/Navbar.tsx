@@ -5,20 +5,24 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useLanguage } from "@/context/LanguageContext";
 
-const defaultLinks = [
-  { name: "Home", href: "/" },
-  { name: "About Us", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Blogs", href: "/blogs" },
-  { name: "Contact Us", href: "/contact" },
-];
-
-export function Navbar({ links = defaultLinks }: { links?: { name: string; href: string }[] }) {
+export function Navbar({ links }: { links?: { name: string; href: string }[] }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { t } = useLanguage();
 
-  const navLinks = links;
+  const navLinks = links ?? [
+    { name: t("common.home", "Home"), href: "/" },
+    { name: t("common.about", "About Us"), href: "/about" },
+    { name: t("common.services", "Services"), href: "/services" },
+    { name: "Blogs", href: "/blogs" },
+    { name: t("common.contact", "Contact Us"), href: "/contact" },
+  ];
+
+  const startLabel = t("common.get-quote", "Get Started");
+  const menuLabel = t("common.menu", "Toggle menu");
 
   return (
     <header className="fixed top-0 z-50 w-full bg-white/60 dark:bg-[#030718]/60 backdrop-blur-2xl border-b border-white/70 dark:border-white/[0.08] shadow-[0_4px_20px_rgba(0,0,0,0.03)] dark:shadow-none transition-colors duration-300">
@@ -62,25 +66,27 @@ export function Navbar({ links = defaultLinks }: { links?: { name: string; href:
 
         {/* Action Button & Theme Toggle (Desktop) */}
         <div className="hidden md:flex items-center gap-3">
+          <LanguageSwitcher />
           <ThemeToggle />
 
           <Link
             href="/contact"
             className="btn-glow-primary rounded-full px-6 py-2.5 text-xs font-semibold text-white tracking-wide shadow-lg"
           >
-            Get Started
+            {startLabel}
           </Link>
         </div>
 
-        {/* Mobile Actions: Theme Toggle + Menu Button */}
+        {/* Mobile Actions: Language + Theme Toggle + Menu Button */}
         <div className="flex items-center gap-2 md:hidden">
+          <LanguageSwitcher />
           <ThemeToggle />
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="inline-flex items-center justify-center rounded-lg p-2 text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5"
-            aria-label="Toggle menu"
+            aria-label={menuLabel}
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -117,7 +123,7 @@ export function Navbar({ links = defaultLinks }: { links?: { name: string; href:
                 onClick={() => setMobileMenuOpen(false)}
                 className="btn-glow-primary block w-full text-center rounded-full py-2.5 text-xs font-semibold text-white"
               >
-                Get Started
+                {startLabel}
               </Link>
             </div>
           </div>

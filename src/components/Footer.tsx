@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useLanguage } from "@/context/LanguageContext";
 
 function GithubIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -36,15 +39,15 @@ function YoutubeIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-const defaultLinks = [
-  { name: "Home", href: "/" },
-  { name: "About Us", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Blogs", href: "/blogs" },
-  { name: "Contact Us", href: "/contact" },
-];
-
-export function Footer({ links = defaultLinks }: { links?: { name: string; href: string }[] }) {
+export function Footer({ links }: { links?: { name: string; href: string }[] }) {
+  const { t } = useLanguage();
+  const navLinks = links ?? [
+    { name: t("common.home", "Home"), href: "/" },
+    { name: t("common.about", "About Us"), href: "/about" },
+    { name: t("common.services", "Services"), href: "/services" },
+    { name: "Blogs", href: "/blogs" },
+    { name: t("common.contact", "Contact Us"), href: "/contact" },
+  ];
 
   return (
     <footer className="relative border-t border-slate-200 dark:border-white/[0.08] bg-white/70 dark:bg-[#020514]/90 backdrop-blur-xl py-12 transition-colors duration-300">
@@ -65,7 +68,7 @@ export function Footer({ links = defaultLinks }: { links?: { name: string; href:
 
           {/* Navigation Links */}
           <nav className="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-600 dark:text-slate-300">
-            {links.map((link) => (
+            {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
@@ -95,7 +98,9 @@ export function Footer({ links = defaultLinks }: { links?: { name: string; href:
 
         {/* Copyright */}
         <div className="mt-8 pt-6 border-t border-slate-200 dark:border-white/[0.05] text-center text-[11px] text-slate-500">
-          <p>© 2026 Unni B. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Unni B. {t("footer.rights", "All rights reserved.")}
+          </p>
         </div>
       </div>
     </footer>

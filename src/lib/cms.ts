@@ -1,4 +1,7 @@
 const API_BASE = "https://cmsapi-psi.vercel.app/api/public";
+// const API_BASE = "http://localhost:5000/api/public";
+
+
 
 export interface CmsButton {
   text: string;
@@ -73,6 +76,66 @@ export interface CmsPageLink {
   title: string;
 }
 
+export interface CmsLanguage {
+  code: string;
+  name: string;
+  nativeName: string;
+  direction: "ltr" | "rtl";
+  isDefault: boolean;
+}
+
+export interface CmsDictionary {
+  language: string;
+  direction: "ltr" | "rtl";
+  fallbackLanguage: string | null;
+  translations: Record<string, string>;
+}
+
+export const DEFAULT_LANGUAGE: CmsLanguage = {
+  code: "en",
+  name: "English",
+  nativeName: "English",
+  direction: "ltr",
+  isDefault: true,
+};
+
+/** Visitor language choice. Absent until the visitor picks a language. */
+export const LOCALE_STORAGE_KEY = "cms-locale";
+
+const LANGUAGE_CODE = /^[a-z]{2,8}$/;
+
+export function normalizeLanguage(value: unknown): CmsLanguage | null {
+  if (!value || typeof value !== "object") return null;
+  const item = value as Record<string, unknown>;
+  const code = typeof item.code === "string" ? item.code.trim().toLowerCase() : "";
+  if (!LANGUAGE_CODE.test(code)) return null;
+  const name = typeof item.name === "string" && item.name.trim() ? item.name.trim() : code;
+  const nativeName =
+    typeof item.nativeName === "string" && item.nativeName.trim()
+      ? item.nativeName.trim()
+      : name;
+  return {
+    code,
+    name,
+    nativeName,
+    direction: item.direction === "rtl" ? "rtl" : "ltr",
+    isDefault: Boolean(item.isDefault),
+  };
+}
+
+/** Use a dictionary value when the admin actually filled it in. */
+export function translate(
+  dictionary: Record<string, string> | undefined,
+  key: string,
+  fallback: string
+): string {
+  const value = dictionary?.[key];
+  if (typeof value !== "string") return fallback;
+  const trimmed = value.trim();
+  if (!trimmed || trimmed === key) return fallback;
+  return trimmed;
+}
+
 export async function getPages(): Promise<CmsPageLink[]> {
   try {
     const res = await fetch(`${API_BASE}/page`, { next: { revalidate: 300 } });
@@ -98,9 +161,16 @@ export async function getPages(): Promise<CmsPageLink[]> {
 }
 
 /** Build nav links from CMS pages: home → "/", others → "/<slug>". */
-export function pagesToNavLinks(pages: CmsPageLink[]): { name: string; href: string }[] {
+export function pagesToNavLinks(
+  pages: CmsPageLink[],
+  labels?: { home?: string }
+): { name: string; href: string }[] {
+  const homeLabel = labels?.home || "Home";
   return pages.map((page) => ({
-    name: page.slug === "home" ? "Home" : page.title,
+    name:
+      page.slug === "home" && page.title.trim().toLowerCase() === "home"
+        ? homeLabel
+        : page.title,
     href: page.slug === "home" ? "/" : `/${page.slug}`,
   }));
 }

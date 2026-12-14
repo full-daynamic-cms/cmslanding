@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
+import { Geist, Geist_Mono, Noto_Sans_Arabic } from "next/font/google";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { LanguageProvider } from "@/context/LanguageContext";
 import { QueryProvider } from "@/components/QueryProvider";
+import { LOCALE_STORAGE_KEY } from "@/lib/cms";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,6 +16,15 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+const notoArabic = Noto_Sans_Arabic({
+  variable: "--font-noto-arabic",
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const localeBoot = `try{var r=localStorage.getItem(${JSON.stringify(LOCALE_STORAGE_KEY)});if(!r)return;var v=JSON.parse(r);if(v&&typeof v.code==="string")document.documentElement.lang=v.code;if(v&&(v.direction==="rtl"||v.direction==="ltr"))document.documentElement.dir=v.direction;}catch(e){}`;
 
 export const metadata: Metadata = {
   title: "Unni B | Smarter. Faster. Better.",
@@ -26,13 +38,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
+    <html lang="en" dir="ltr" className="dark scroll-smooth" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased selection:bg-purple-500/30 selection:text-white transition-colors duration-300`}
+        className={`${geistSans.variable} ${geistMono.variable} ${notoArabic.variable} min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased selection:bg-purple-500/30 selection:text-white transition-colors duration-300`}
       >
+        <Script id="cms-locale" strategy="beforeInteractive">
+          {localeBoot}
+        </Script>
         <ThemeProvider>
-          <QueryProvider>{children}</QueryProvider>
+          <QueryProvider>
+            <LanguageProvider>{children}</LanguageProvider>
+          </QueryProvider>
         </ThemeProvider>
       </body>
     </html>

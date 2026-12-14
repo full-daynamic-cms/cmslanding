@@ -33,7 +33,7 @@ export function CmsContactInfo({ content }: { content: CmsSectionContent }) {
         const Icon = pickIcon(name, idx);
         return (
           <ScrollReveal key={name + idx} direction="up" delay={idx * 100}>
-            <div className="glass-card-interactive flex items-start gap-4 rounded-2xl p-5 text-left">
+            <div className="glass-card-interactive flex items-start gap-4 rounded-2xl p-5 text-start">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-purple-500/10 border border-purple-400/30">
                 <Icon className={`h-6 w-6 ${colorCycle[idx % colorCycle.length]}`} />
               </div>

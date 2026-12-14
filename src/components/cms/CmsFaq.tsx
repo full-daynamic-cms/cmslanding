@@ -61,7 +61,7 @@ export function CmsFaq({ content }: { content: CmsSectionContent }) {
                   <button
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-start"
                     aria-expanded={isOpen}
                   >
                     <span className="text-sm font-semibold text-slate-900 dark:text-white sm:text-base">
