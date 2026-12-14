@@ -20,3 +20,4 @@ export function CmsFooter() {
   const links = useCmsNavLinks();
   return <Footer links={links} />;
 }
+
