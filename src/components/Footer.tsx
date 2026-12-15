@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -41,6 +42,13 @@ function YoutubeIcon({ className = "h-4 w-4" }: { className?: string }) {
 
 export function Footer({ links }: { links?: { name: string; href: string }[] }) {
   const { t } = useLanguage();
+  // Read the year after mount. `new Date()` during prerender is treated as
+  // request-time IO when Cache Components is enabled, and it fails the build
+  // unless it sits inside a Suspense boundary.
+  const [year, setYear] = useState<number | null>(null);
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
   const navLinks = links ?? [
     { name: t("common.home", "Home"), href: "/" },
     { name: t("common.about", "About Us"), href: "/about" },
@@ -99,7 +107,7 @@ export function Footer({ links }: { links?: { name: string; href: string }[] }) 
         {/* Copyright */}
         <div className="mt-8 pt-6 border-t border-slate-200 dark:border-white/[0.05] text-center text-[11px] text-slate-500">
           <p>
-            © {new Date().getFullYear()} Unni B. {t("footer.rights", "All rights reserved.")}
+            © {year ? `${year} ` : ""}Unni B. {t("footer.rights", "All rights reserved.")}
           </p>
         </div>
       </div>
