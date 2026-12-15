@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AuroraBackground } from "@/components/AuroraBackground";
 import { CmsNavbar, CmsFooter } from "@/components/SiteChromeClient";
 import { CmsPageClient } from "@/components/CmsPageClient";
+import { HomeLine } from "@/components/HomeLine";
 import { getPage } from "@/lib/cms";
 
 export const instant = false;
@@ -29,7 +30,7 @@ export default function Home() {
       <main className="flex-1 mt-5">
         <CmsPageClient slug="home" />
       </main>
-
+      <HomeLine />
       {/* Footer */}
       <CmsFooter />
     </div>
