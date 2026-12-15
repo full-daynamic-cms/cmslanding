@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AuroraBackground } from "@/components/AuroraBackground";
 import { CmsNavbar, CmsFooter } from "@/components/SiteChromeClient";
 import { ContactPageClient } from "@/components/ContactPageClient";
@@ -23,7 +24,9 @@ export default function ContactPage() {
       <CmsNavbar />
 
       <main className="flex-1 mt-5">
-        <ContactPageClient />
+        <Suspense fallback={null}>
+          <ContactPageClient />
+        </Suspense>
       </main>
 
       <CmsFooter />
