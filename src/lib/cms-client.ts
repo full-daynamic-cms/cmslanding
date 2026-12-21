@@ -1,5 +1,6 @@
 import {
   normalizeLanguage,
+  orderPagesByNav,
   type CmsDictionary,
   type CmsLanguage,
   type CmsPage,
@@ -38,17 +39,10 @@ export async function fetchPages(lang?: string): Promise<CmsPageLink[]> {
     items: { slug: string; title?: string; publishedAt?: string }[];
   }>;
   if (!json.status || !json.data?.items) return [];
-  return json.data.items
-    .slice()
-    .sort(
-      (a, b) =>
-        new Date(a.publishedAt ?? 0).getTime() -
-        new Date(b.publishedAt ?? 0).getTime()
-    )
-    .map((item) => ({
-      slug: item.slug,
-      title: item.title || item.slug,
-    }));
+  return orderPagesByNav(json.data.items).map((item) => ({
+    slug: item.slug,
+    title: item.title || item.slug,
+  }));
 }
 
 /** Active languages configured in the admin (English, Arabic, Urdu, …). */

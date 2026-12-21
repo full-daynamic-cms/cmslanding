@@ -136,6 +136,21 @@ export function translate(
   return trimmed;
 }
 
+/** Preferred nav order: home, about, services, blog, contact — rest keep API order. */
+const NAV_SLUG_ORDER = ["home", "about", "services", "blog", "blogs", "contact"];
+
+export function orderPagesByNav<T extends { slug: string }>(items: T[]): T[] {
+  return items
+    .slice()
+    .sort((a, b) => {
+      const ai = NAV_SLUG_ORDER.indexOf(a.slug.toLowerCase());
+      const bi = NAV_SLUG_ORDER.indexOf(b.slug.toLowerCase());
+      const ar = ai === -1 ? NAV_SLUG_ORDER.length : ai;
+      const br = bi === -1 ? NAV_SLUG_ORDER.length : bi;
+      return ar - br;
+    });
+}
+
 export async function getPages(): Promise<CmsPageLink[]> {
   try {
     const res = await fetch(`${API_BASE}/page`, { next: { revalidate: 300 } });
@@ -144,17 +159,10 @@ export async function getPages(): Promise<CmsPageLink[]> {
       items: { slug: string; title?: string; publishedAt?: string }[];
     }>;
     if (!json.status || !json.data?.items) return [];
-    return json.data.items
-      .slice()
-      .sort(
-        (a, b) =>
-          new Date(a.publishedAt ?? 0).getTime() -
-          new Date(b.publishedAt ?? 0).getTime()
-      )
-      .map((item) => ({
-        slug: item.slug,
-        title: item.title || item.slug,
-      }));
+    return orderPagesByNav(json.data.items).map((item) => ({
+      slug: item.slug,
+      title: item.title || item.slug,
+    }));
   } catch {
     return [];
   }
