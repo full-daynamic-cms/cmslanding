@@ -62,6 +62,28 @@ export async function fetchLanguages(): Promise<CmsLanguage[]> {
     .filter((item): item is CmsLanguage => item !== null);
 }
 
+export interface CmsSettings {
+  websiteName?: string;
+  logo?: string;
+  favicon?: string;
+  defaultLanguage?: string;
+  language?: string;
+  direction?: string;
+  socialLinks?: { platform: string; url: string }[];
+  contact?: { email?: string; phone?: string; address?: string };
+  maintenanceMode?: boolean;
+  maintenanceMessage?: string;
+}
+
+/** Client-side fetch for site settings (logo, name, social links, …). */
+export async function fetchSettings(lang?: string): Promise<CmsSettings | null> {
+  const res = await fetch(withLang(`${API_BASE}/settings`, lang));
+  if (!res.ok) return null;
+  const json = (await res.json()) as ApiResponse<CmsSettings>;
+  if (!json.status || !json.data) return null;
+  return json.data;
+}
+
 /** UI string dictionary for one language. */
 export async function fetchTranslations(lang: string): Promise<CmsDictionary | null> {
   const res = await fetch(withLang(`${API_BASE}/translation`, lang));

@@ -4,6 +4,7 @@ import { Geist, Geist_Mono, Noto_Sans_Arabic } from "next/font/google";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { QueryProvider } from "@/components/QueryProvider";
+import { MaintenanceGate } from "@/components/MaintenanceGate";
 import { LOCALE_STORAGE_KEY } from "@/lib/cms";
 import "./globals.css";
 
@@ -48,7 +49,9 @@ export default function RootLayout({
         </Script>
         <ThemeProvider>
           <QueryProvider>
-            <LanguageProvider>{children}</LanguageProvider>
+            <LanguageProvider>
+              <MaintenanceGate>{children}</MaintenanceGate>
+            </LanguageProvider>
           </QueryProvider>
         </ThemeProvider>
       </body>

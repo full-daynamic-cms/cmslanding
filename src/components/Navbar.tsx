@@ -7,11 +7,16 @@ import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useLanguage } from "@/context/LanguageContext";
+import { useCmsSettings } from "@/hooks/useCms";
 
 export function Navbar({ links }: { links?: { name: string; href: string }[] }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const { t } = useLanguage();
+  const { data: settings } = useCmsSettings();
+  const websiteName = settings?.websiteName || "Unni B";
+  const logo = settings?.logo || "";
+  const initial = websiteName.trim().charAt(0).toUpperCase() || "U";
 
   const navLinks = links ?? [
     { name: t("common.home", "Home"), href: "/" },
@@ -29,15 +34,19 @@ export function Navbar({ links }: { links?: { name: string; href: string }[] }) 
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 via-indigo-600 to-blue-500 p-[1.5px] shadow-lg shadow-purple-500/30">
+          <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-purple-500 via-indigo-600 to-blue-500 p-[1.5px] shadow-lg shadow-purple-500/30">
             <div className="flex h-full w-full items-center justify-center rounded-[10px] bg-[#060a20] dark:bg-[#060a20] light:bg-white transition group-hover:opacity-90">
-              <span className="text-lg font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-tr from-purple-400 via-indigo-400 to-blue-400 dark:from-purple-300 dark:via-white dark:to-blue-300">
-                U
-              </span>
+              {logo ? (
+                <img src={logo} alt={websiteName} className="h-full w-full object-contain" />
+              ) : (
+                <span className="text-lg font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-tr from-purple-400 via-indigo-400 to-blue-400 dark:from-purple-300 dark:via-white dark:to-blue-300">
+                  {initial}
+                </span>
+              )}
             </div>
           </div>
           <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Unni <span className="font-light text-purple-600 dark:text-purple-300">B</span>
+            {websiteName}
           </span>
         </Link>
 
